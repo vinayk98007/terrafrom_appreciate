@@ -1,0 +1,12 @@
+variable "project_name" { type = string }
+variable "cluster_id" { type = string }
+variable "alb_tg_arn" { type = string }
+variable "subnets" { type = list(string) }
+variable "ecs_tasks_sg" { type = string }
+variable "execution_role_arn" { type = string }
+variable "task_role_arn" { type = string }
+variable "ecr_repo_url" { type = string }
+variable "loki_private_ip" { type = string }
+variable "app_port" { type = number }
+variable "desired_count" { type = number }
+variable "aws_region" { type = string }

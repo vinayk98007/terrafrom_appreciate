@@ -1,0 +1,9 @@
+project_name        = "ecs-loki-demo"
+aws_region          = "ap-south-1"
+vpc_cidr            = "10.0.0.0/16"
+public_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24"]
+private_subnet_cidrs = ["10.0.3.0/24", "10.0.4.0/24"]
+app_port            = 5000
+desired_count       = 2
+admin_cidr     = "223.181.20.70/32"
+ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPZzaityK91s9QTG3hIu4NB+CXk9fKHHCbl+sUeOZ8WH vinaykumar@Vinays-MacBook-Air.local"
