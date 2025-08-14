@@ -1,0 +1,30 @@
+# ECS + Loki Infra & Application Deployment
+
+# Terraform Infrastructure as Code (IaC)**
+---
+
+# 1. Terraform Infrastructure
+
+### **Overview**
+This Terraform code provisions the complete infrastructure for running a containerized application on **AWS ECS Fargate** with **ALB** for load balancing, **ECR** for image storage, and **EC2 Loki** for logging.
+
+**Modules Used:**
+- `vpc` — Creates a VPC, public/private subnets, and Internet Gateway
+- `alb` — Creates an Application Load Balancer + Target Group
+- `ecs-cluster` — Creates ECS Cluster, IAM roles, and ECS task security group
+- `ecs-service` — Deploys application to ECS using Fargate
+- `ecr` — Creates an Amazon ECR repository for storing Docker images
+- `ec2-loki` — Creates an EC2 instance running Loki for log storage
+
+
+for backend 
+------------
+terraform {
+  backend "s3" {
+    bucket         = "my-tfstate-bucket-ecs-loki"
+    key            = "state/ecs-loki/terraform.tfstate"
+    region         = "ap-south-1"
+    dynamodb_table = "my-tfstate-lock"
+    encrypt        = true
+  }
+}
